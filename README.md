@@ -7,9 +7,7 @@ Backend-leaning full-stack engineer. I design relational schemas, build authenti
 | | |
 |---|---|
 | **Live project** | [top-tzipuim.vercel.app](https://top-tzipuim.vercel.app) |
-| **Backend (Python)** | [shebahub-backend](https://github.com/Royvivante/shebahub-backend) |
-| **Full-stack (TypeScript)** | [top-cipuyim](https://github.com/Royvivante/top-cipuyim) |
-| **Frontend (React)** | [shebahub-frontend](https://github.com/Royvivante/shebahub-frontend) |
+| **LinkedIn** | [royvivante](https://www.linkedin.com/in/royvivante) |
 
 ## Design Approach
 
