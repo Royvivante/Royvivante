@@ -1,35 +1,60 @@
 # Roy Vivante
 
-Backend-leaning full-stack engineer. I design relational schemas, build authenticated APIs, and handle the infrastructure around them -- rate limiting, TLS, secure file serving, deployment. Two production systems running, both built end-to-end.
+Backend‑leaning full‑stack engineer — I design relational schemas, build authenticated APIs, and operate the infrastructure around them (rate limiting, TLS, secure file serving, deployment). I focus on backend systems, data pipelines, and AI‑assisted features for production applications.
 
 ## Quick Links
 
 | | |
 |---|---|
-| **Live project** | [top-tzipuim.vercel.app](https://top-tzipuim.vercel.app) , [shebahub.hitheal.org.il](https://shebahub.hitheal.org.il/)| 
+| **Live project** | [top-tzipuim.vercel.app](https://top-tzipuim.vercel.app), [shebahub.hitheal.org.il](https://shebahub.hitheal.org.il/) |
 | **LinkedIn** | [royvivante](https://www.linkedin.com/in/royvivante) |
+
+---
+
+## Professional Summary
+
+B.Sc. Computer Science (GPA 88) with hands‑on experience building backend, full‑stack, and AI‑integrated systems for production. I design scalable data models, secure APIs, and privacy‑aware pipelines. Currently building a private AI‑assisted recruitment platform and contributing backend services to a medical research platform. Open to junior backend or full‑stack roles that combine systems engineering with applied AI.
 
 ## Design Approach
 
-I start from the data model and work outward. Normalized schemas with FK constraints, not string fields. Separate permission models instead of role enums, so adding a user type means a new table -- not a migration on User. Security at the infrastructure layer (Nginx rate limiting, X-Accel-Redirect) in addition to application-level checks.
+I start from the data model and work outward: normalized schemas with FK constraints, explicit permission models instead of stringly‑typed role enums, and clear separation between data, business logic, and presentation. I prefer small, well‑tested services, deterministic migrations, and observable production systems (structured logs, metrics, and error reporting).
+
+---
 
 ## Systems I Built
 
-### ShebaHub -- Medical Research Collaboration Platform
-Backend API for Sheba Medical Center. Manages the lifecycle of research positions: mentors publish projects, students apply with academic profiles, admins moderate and audit. Dual-role users (a person can be both student and mentor via separate OneToOne profiles), file uploads with ClamAV virus scanning, and 10+ normalized reference tables for medical specialties, institutions, and academic ranks.
+### SPSJOBS — Private Recruitment Platform (internal)
+AI‑assisted recruitment platform designed to improve candidate discovery and recruiter workflows.
 
-Custom User model with email auth, UUID PKs, account lockout after 5 failed attempts. JWT with refresh tokens, per-endpoint throttling, auto-generated OpenAPI docs. Production Nginx config with 3 rate-limiting zones and secure media serving via X-Accel-Redirect.
+- Backend systems for processing and searching recruitment data across hundreds of thousands of CVs and candidate documents.
+- Document ingestion pipelines for PDF, DOC, DOCX, TXT, JSON: extraction, parsing, normalization, PII redaction, and structured profile generation.
+- Bilingual (Hebrew/English) recruitment domain model for roles, skills, technologies, and experience levels.
+- Explainable ranking and intelligent search to improve relevancy and recruiter trust.
+- Claude API integration for document understanding and structured extraction, deployed with privacy‑first handling and PostgreSQL/Alembic migrations.
 
-**Stack:** Django 4.2, DRF, PostgreSQL, JWT, OpenAPI 3.0, Nginx, ClamAV
-**Frontend:** React 19, Vite, role-based route guards, token refresh interceptor, RTL
+**Stack:** Python, Django, PostgreSQL, Claude API, Docker, AWS
 
-### Top Cipuyim -- E-Commerce Platform (Production)
-Live e-commerce system for a vehicle protection business. Product catalog, Stripe checkout with stock reservation to prevent overselling during concurrent purchases, drag-and-drop CMS homepage builder (9 section types), customer CRM, admin panel with analytics.
 
-Pluggable payment provider pattern (Stripe + mock for dev). 12 Supabase migrations covering the full schema lifecycle. 23 server action modules. Zustand stores for cart/filter/UI state. Hebrew-first RTL. 194 TypeScript files in strict mode.
+### ShebaHub — Medical Research Collaboration Platform
+Backend API and platform used by clinicians and researchers to publish and apply for research positions.
 
-**Stack:** Next.js 16, TypeScript, Supabase (PostgreSQL + RLS), Stripe, Zustand, Vercel
-**Live:** [top-tzipuim.vercel.app](https://top-tzipuim.vercel.app)
+- Custom user model (UUID PKs), JWT with refresh tokens, role‑based access controls, and per‑endpoint throttling.
+- REST APIs and PostgreSQL models for projects, applications, user profiles, and approval workflows.
+- Production deployment with Nginx (TLS), structured logging, performance profiling, and ClamAV for file scanning.
+
+**Stack:** Django 4.2, DRF, PostgreSQL, JWT, Nginx
+
+
+### Top Cipuyim — E‑commerce Platform (Production)
+Live e‑commerce site with product catalog, Stripe checkout, and admin CMS.
+
+- Stripe integration with stock reservation to prevent overselling during concurrent purchases.
+- Supabase migrations and Row‑Level Security for tenant isolation.
+- React + Next.js storefront with server actions and an admin CMS.
+
+**Stack:** Next.js, TypeScript, Supabase (Postgres + RLS), Stripe, Vercel
+
+---
 
 ## Technical Range
 
@@ -37,14 +62,18 @@ Pluggable payment provider pattern (Stripe + mock for dev). 12 Supabase migratio
 |--------|-------|
 | Backend (Python) | Django, DRF, PostgreSQL, JWT, Gunicorn, Nginx |
 | Backend (TypeScript) | Next.js Server Actions, Supabase, Stripe API, Zod |
-| Frontend | React 19, Next.js, Vite, Tailwind CSS, Zustand, Framer Motion |
-| Database | PostgreSQL schema design, Row-Level Security, migrations, normalized reference data |
-| Infrastructure | Vercel CI/CD, Nginx (TLS, rate limiting, reverse proxy), Docker |
-| API Design | REST, OpenAPI 3.0, versioned endpoints, JWT auth flows |
+| Frontend | React, Next.js, Vite, Tailwind CSS, Zustand |
+| Database | PostgreSQL schema design, Row‑Level Security, migrations |
+| Infrastructure | Docker, Vercel CI/CD, Nginx (TLS, rate limiting) |
+| API Design | REST, OpenAPI, versioned endpoints, JWT auth |
+
+---
 
 ## Currently
 
-Looking for a backend or full-stack engineering role. Open to Python or TypeScript stacks. Based in Israel, open to remote.
+Actively developing the SPSJOBS recruitment platform and contributing to ShebaHub. Looking for backend or full‑stack roles (Python or TypeScript). Based in Israel; open to remote.
+
+---
 
 ## Contact
 
